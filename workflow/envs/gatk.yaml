@@ -1,0 +1,12 @@
+name: gatk
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - gatk4=4.4.0.0
+  - samtools=1.17
+  - bcftools=1.17
+  - tabix=1.17
+  - python=3.9
+  - openjdk=8.0.342
