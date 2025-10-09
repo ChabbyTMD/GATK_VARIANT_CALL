@@ -3,10 +3,10 @@
 
 # Input directories
 reference:
-  genome: "/path/to/reference/genome.fasta"  # Path to reference FASTA file
-  index_dir: "/path/to/reference/indices"    # Directory containing .fai and .dict files
+  genome: "REF/GCF_907165205.1.fna"  # Path to reference FASTA file
+  index_dir: "REF/"                   # Directory containing .fai and .dict files
 
-bam_directory: "/path/to/bam/files"          # Directory containing sorted, duplicate-marked BAM files
+bam_directory: "BAM/"                  # Directory containing sorted, duplicate-marked BAM files
 
 # Output directory
 output_dir: "results"
