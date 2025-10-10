@@ -23,16 +23,13 @@ echo " "
 
 source /home/tmugoya/.bashrc
 
-# # conda activate snparcher
-# export PATH=/home/tmugoya/.conda/envs/snparcher/bin/:$PATH
+# conda activate snparcher
+export PATH=/home/tmugoya/miniconda3/envs/snparcher/bin/:$PATH
 # export PATH=/usr/local/anaconda3/bin/conda:$PATH
 
-# which snakemake
-# which conda
-# conda --version
-
-conda activate snparcher
-
+which snakemake
+which conda
+conda --version
 # # For use on 2TB node
 
 # Dry run
