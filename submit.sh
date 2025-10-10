@@ -21,7 +21,7 @@ echo "job submitted: $DATE"
 echo "job STDOUT follows:"
 echo " "
 
-# source /home/tmugoya/bashrc-ana3
+source /home/tmugoya/.bashrc
 
 # # conda activate snparcher
 # export PATH=/home/tmugoya/.conda/envs/snparcher/bin/:$PATH
