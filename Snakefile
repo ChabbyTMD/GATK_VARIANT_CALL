@@ -159,12 +159,12 @@ rule genomics_db_import_by_chromosome:
         "workflow/envs/gatk.yaml"
     shell:
         """
+        export TILEDB_DISABLE_FILE_LOCKING=1
         gatk --java-options '{params.java_opts}' GenomicsDBImport \\
             {params.gvcf_args} \\
             --genomicsdb-workspace-path {output.db} \\
             --batch-size {params.batch_size} \\
-            {params.interval} \\
-            --reader-threads {threads}
+            {params.interval}
         """
 
 # Rule for joint genotyping per chromosome
