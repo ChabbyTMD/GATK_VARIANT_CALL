@@ -220,3 +220,4 @@ For issues related to:
 - GATK: Visit the [GATK forum](https://gatk.broadinstitute.org/hc/en-us/community/topics)
 - Snakemake: Check the [Snakemake documentation](https://snakemake.readthedocs.io/)
 - This workflow: Check the configuration and troubleshooting sections above
+- Email Trevor at tmugoya@sdsu.edu
