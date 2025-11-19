@@ -74,3 +74,5 @@ filtering:
 
 # Sample naming pattern
 sample_pattern: "_final.bam$"  # Pattern to extract sample names from BAM filenames
+
+# This is a new comment.
