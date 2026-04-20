@@ -6,6 +6,8 @@ reference:
   genome: "REF/GCF_907165205.1.fna"  # Path to reference FASTA file
   index_dir: "REF/"                   # Directory containing .fai and .dict files
 
+samplesheet: "config/samplesheet.csv"  # Path to samplesheet CSV file
+reads_directory: "READS/"              # Directory containing raw FASTQ files (paired-end)
 bam_directory: "BAM/"                  # Directory containing sorted, duplicate-marked BAM files
 
 # Output directory
