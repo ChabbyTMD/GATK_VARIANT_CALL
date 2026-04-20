@@ -1,0 +1,4 @@
+sample,libraryname,fastq1,fastq2,lane
+sample1,lib1,/path/to/sample1_R1.fastq.gz,/path/to/sample1_R2.fastq.gz,1
+sample1,lib1,/path/to/sample1_R1.fastq.gz,/path/to/sample1_R2.fastq.gz,2
+sample2,lib2,/path/to/sample2_R1.fastq.gz,/path/to/sample2_R2.fastq.gz,2
