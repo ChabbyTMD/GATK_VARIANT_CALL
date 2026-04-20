@@ -18,6 +18,7 @@ import os
 import glob
 import re
 from pathlib import Path
+import pandas as pd
 
 # Load configuration
 configfile: "config/config.yaml"
@@ -64,8 +65,12 @@ def get_chromosomes():
     
     return sorted(chromosomes)
 
+def read_samplesheet(config):
+    return pd.read_csv(config["samplesheet"])
+
 # Get sample and chromosome lists
 SAMPLES = get_samples()
+SAMPLEDATA = read_samplesheet(config)
 CHROMOSOMES = get_chromosomes()
 
 # Define output files
@@ -74,6 +79,66 @@ rule all:
         # Final filtered VCF
         expand("{output_dir}/variants/filtered_variants.vcf.gz", output_dir=config["output_dir"]),
         expand("{output_dir}/variants/filtered_variants.vcf.gz.tbi", output_dir=config["output_dir"])
+
+
+rule index_reference:
+    input:
+        ref = config["reference"]["genome"]
+    output:
+        expand(config["reference"]["genome"].{ext}, ext=["0123", "pac", "bwt.2bit.64", "ann", "amb", "fai"])
+    conda:
+        "workflow/envs/bwa.yaml"
+    shell:
+        """
+        bwa index {input.ref}
+        samtools faidx {input.ref}
+        """
+
+rule sort_reads:
+    input:
+        r1 = lambda wildcards: os.path.join(config["reads_directory"], f"{wildcards.sample}_R1.fastq.gz"),
+        r2 = lambda wildcards: os.path.join(config["reads_directory"], f"{wildcards.sample}_R2.fastq.gz")
+    output:
+        r1_sorted = temp("{output_dir}/sorted_reads/{sample}_R1_sorted.fastq.gz"),
+        r2_sorted = temp("{output_dir}/sorted_reads/{sample}_R2_sorted.fastq.gz")
+    conda:
+        "workflow/envs/fastp.yaml"
+    shell:
+        """
+        sortbyname.sh in={input.r1} out={output.r1} &> {log}
+        sortbyname.sh in={input.r2} out={output.r2} 
+        """
+    
+rule fastp:
+    input:
+        r1 = "{output_dir}/sorted_reads/{sample}_R1_sorted.fastq.gz",
+        r2 = "{output_dir}/sorted_reads/{sample}_R2_sorted.fastq.gz"
+    output:
+        r1_out = "{output_dir}/filtered_reads/{sample}_R1_filtered.fastq.gz",
+        r2_out = "{output_dir}/filtered_reads/{sample}_R2_filtered.fastq.gz"
+    conda:
+        "workflow/envs/fastp.yaml"
+    log:
+        "logs/fastp/{sample}.log"
+    threads: config["resources"]["threads"]
+    shell:
+        """
+        fastp --in1 {input.r1} --in2 {input.r2} \
+        --out1 {output.r1_out} --out2 {output.r2_out} \
+        --thread {threads} \
+        --detect_adapter_for_pe \
+        -h /dev/null \
+        &>{log}
+        """
+
+rule bwa:
+    input:
+        ref = config["reference"]["genome"],
+        r1_out = "{output_dir}/filtered_reads/{sample}_R1_filtered.fastq.gz",
+        r2_out = "{output_dir}/filtered_reads/{sample}_R2_filtered.fastq.gz",
+        indices = expand(config["reference"]["genome"].{ext}, ext=["0123", "pac", "bwt.2bit.64", "ann", "amb", "fai"]),
+    output:
+
 
 # Rule to call variants with HaplotypeCaller per chromosome
 rule haplotype_caller_by_chromosome:
